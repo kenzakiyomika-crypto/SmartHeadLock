@@ -172,9 +172,9 @@ public class SmartHeadLock : Script
 
     private void HandleMenuToggle()
     {
-        if (!Game.IsControlPressed(menuHold) && !Game.IsDisabledControlPressed(menuHold)) return;
+        if (!Function.Call<bool>(Hash.IS_DISABLED_CONTROL_PRESSED, 0, (int)menuHold)) return;
         Function.Call(Hash.DISABLE_CONTROL_ACTION, 0, (int)menuPress, true); // keep phone from opening
-        if (Game.IsDisabledControlJustPressed(menuPress))
+        if (Function.Call<bool>(Hash.IS_DISABLED_CONTROL_JUST_PRESSED, 0, (int)menuPress))
         {
             if (!menuBuilt) BuildMenu();
             menu.Visible = !menu.Visible;
